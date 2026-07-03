@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English - IELTS Reading Practice Test</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #FF85A2;
+            --secondary-pink: #FFB3C6;
+            --dark-purple: #8854C0;
+            --mint-green: #00C9A7;
+            --yellow-sunny: #FDCB6E;
+            --correct-green: #00D26A;
+            --wrong-red: #FF4757;
+            --text-dark: #2D3436;
+            --bg-light: #FFF5F7;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            background-image: linear-gradient(45deg, #FFF0F5 25%, transparent 25%), 
+                              linear-gradient(-45deg, #FFF0F5 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #FFF0F5 75%), 
+                              linear-gradient(-45deg, transparent 75%, #FFF0F5 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Control Header Bar */
+        header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-purple));
+            color: white;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .header-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        .header-title p {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        #timer-display {
+            font-size: 22px;
+            font-weight: 700;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .btn-timer {
+            background: var(--yellow-sunny);
+            border: none;
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #D6A232;
+            transition: all 0.1s;
+        }
+
+        .btn-timer:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 200px;
+            background: rgba(255, 255, 255, 0.3);
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--mint-green), #55E6C1);
+            transition: width 0.3s ease;
+        }
+
+        /* Main Workspace Configuration (Split-Screen) */
+        .workspace {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .panel {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            height: 100%;
+        }
+
+        /* Left Side Sheet: Text Reading Passage */
+        .panel-left {
+            border-right: 4px dashed var(--secondary-pink);
+            background-color: white;
+            padding-right: 30px;
+        }
+
+        /* Selection highlight color pink pastel */
+        .panel-left ::selection {
+            background-color: #FFD1DC;
+            color: #000;
+        }
+
+        .passage-title {
+            color: var(--dark-purple);
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 4px solid var(--secondary-pink);
+            padding-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .paragraph-block {
+            margin-bottom: 24px;
+            line-height: 1.8;
+            font-size: 16px;
+            text-align: justify;
+            position: relative;
+            padding: 10px;
+            border-radius: 12px;
+            transition: background-color 0.4s ease;
+        }
+
+        .paragraph-block.highlighted-location {
+            background-color: #FFF2B2 !important;
+            border-left: 6px solid var(--yellow-sunny);
+            animation: pulse-highlight 1.5s infinite alternate;
+        }
+
+        @keyframes pulse-highlight {
+            0% { background-color: #FFF2B2; }
+            100% { background-color: #FFE66D; }
+        }
+
+        .btn-translate {
+            background: #F1F2F6;
+            border: 2px solid #CED6E0;
+            color: #57606F;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+        }
+
+        .btn-translate:hover {
+            background: var(--secondary-pink);
+            color: white;
+            border-color: var(--primary-pink);
+        }
+
+        .translation-content {
+            display: none;
+            background-color: #FFF0F3;
+            border-left: 4px solid var(--primary-pink);
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #4B4B4B;
+            line-height: 1.7;
+        }
+
+        /* Right Side Sheet: Questions Quiz Layout */
+        .panel-right {
+            background-color: #FFF9FA;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, var(--dark-purple), var(--primary-pink));
+            color: white;
+            padding: 10px 16px;
+            border-radius: 15px;
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .question-card {
+            background: white;
+            border: 3px solid #FFE3E8;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 0 #FFE3E8;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .question-text {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Form Text Box Blanks Inputs style */
+        .input-blank {
+            border: 3px solid #CED6E0;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-size: 15px;
+            font-weight: 700;
+            width: 180px;
+            outline: none;
+            transition: border-color 0.2s;
+            text-align: center;
+            margin: 2px 5px;
+        }
+
+        .input-blank:focus {
+            border-color: var(--primary-pink);
+        }
+
+        /* Dropdown Roll Select Menu styling */
+        .roll-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: white;
+            border: 3px solid #CED6E0;
+            border-radius: 15px;
+            padding: 6px 32px 6px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 4px 0 #CED6E0;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238854C0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 14px;
+            min-width: 140px;
+            margin-left: 10px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .roll-select:focus {
+            border-color: var(--dark-purple);
+        }
+
+        /* Check verification action triggers */
+        .btn-action {
+            background: white;
+            border: 3px solid var(--dark-purple);
+            color: var(--dark-purple);
+            padding: 6px 16px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--dark-purple);
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.1s;
+        }
+
+        .btn-action:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Explanations block sheets formatting */
+        .explanation-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            background-color: #F8F9FA;
+            border: 2px dashed #DCDDE1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .exp-segment { margin-bottom: 8px; }
+        .exp-title { font-weight: 700; color: #2F3542; }
+        .exp-correct { color: var(--correct-green); font-weight: 700; }
+        .exp-quote { font-style: italic; color: #57606F; background: #FFF; padding: 8px; border-left: 3px solid var(--yellow-sunny); margin: 6px 0; border-radius: 0 6px 6px 0; }
+
+        .btn-locate {
+            background: var(--yellow-sunny);
+            border: none;
+            padding: 4px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 700;
+            box-shadow: 0 2px 0 #D6A232;
+        }
+
+        /* Answer feedback states card decorations */
+        .card-correct {
+            border-color: var(--correct-green) !important;
+            box-shadow: 0 6px 0 var(--correct-green) !important;
+            background-color: #E8FBEF !important;
+        }
+
+        .card-wrong {
+            border-color: var(--wrong-red) !important;
+            box-shadow: 0 6px 0 var(--wrong-red) !important;
+            background-color: #FFEAEB !important;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        /* Vocabulary Glossary Table decoration layout */
+        .glossary-section {
+            margin-top: 40px;
+            background: white;
+            border: 3px solid var(--secondary-pink);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .glossary-table th {
+            background-color: var(--primary-pink);
+            color: white;
+            text-align: left;
+            padding: 10px;
+            font-weight: 700;
+        }
+
+        .glossary-table td {
+            padding: 10px;
+            border-bottom: 1px solid #FFE3E8;
+        }
+
+        .glossary-table tr:nth-child(even) {
+            background-color: #FFF5F7;
+        }
+
+        /* Sticky bottom action strip bar */
+        .footer-submit {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: flex-end;
+            border-top: 4px solid var(--secondary-pink);
+        }
+
+        .btn-submit-all {
+            background: linear-gradient(135deg, var(--correct-green), #2ED573);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #218C4E;
+            transition: all 0.1s;
+        }
+
+        .btn-submit-all:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+
+        /* Reporting Dashboard Modals wrap boxes */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: white;
+            border: 6px solid var(--primary-pink);
+            border-radius: 30px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-score {
+            font-size: 60px;
+            font-weight: 700;
+            color: var(--dark-purple);
+            margin: 20px 0;
+        }
+
+        .modal-comment {
+            font-size: 16px;
+            font-weight: 700;
+            color: #57606F;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-close-modal {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #D65A7F;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Panel Control Navbar -->
+    <header>
+        <div class="header-title">
+            <p>Giáo viên tạo: Ms Lê Hằng English</p>
+            <h1>IELTS READING MOCK TEST - BABIES CRY IN THEIR MOTHER TONGUE</h1>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                <span style="font-size: 11px; font-weight: 700; color: white;">TIẾN ĐỘ BÀI THI:</span>
+                <div class="progress-container">
+                    <div class="progress-bar" id="completion-progress"></div>
+                </div>
+            </div>
+
+            <div class="timer-container">
+                <span id="timer-display">25:00</span>
+                <button class="btn-timer" id="btn-timer-toggle" onclick="toggleTimer()">BẮT ĐẦU</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Flex Area split sheet layout -->
+    <div class="workspace">
+        
+        <!-- Left Column Pane: Reading Passages Sheet text nodes -->
+        <div class="panel panel-left" id="reading-passage-panel">
+            <h2 class="passage-title">Babies cry in their mother tongue</h2>
+            
+            <div class="paragraph-block" id="p-intro">
+                A newborn baby's cry may sound the same to the ears of sleep-deprived parents the world over but, say scientists, comparisons of babies a few days old show that the cry of a newborn shares similarities with the language its parents speak. The reason for this is presumably the different intonation patterns in their native languages, which are already perceived in the uterus and are later reproduced.
+                <br><button class="btn-translate" onclick="toggleTranslation('intro')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-intro">
+                    Tiếng khóc của trẻ sơ sinh nghe có vẻ giống nhau đối với đôi tai của những bậc cha mẹ thiếu ngủ trên khắp thế giới nhưng theo các nhà khoa học, những so sánh giữa các em bé vài ngày tuổi cho thấy tiếng khóc của trẻ sơ sinh có những điểm tương đồng với ngôn ngữ mà cha mẹ chúng nói. Lý do cho điều này có lẽ là các mô hình ngữ điệu khác nhau trong ngôn ngữ mẹ đẻ của chúng, vốn đã được cảm nhận từ trong tử cung và sau đó được tái tạo lại.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p-a">
+                <strong>[A]</strong> It is already known that human foetuses become attentive listeners in the final trimester of pregnancy. 'The mother's voice in particular is sensed early on,' explains Professor Amelia Finlayson of the Institute for Human Cognitive and Brain Sciences in Leipzig. 'Human foetuses perceive information filtered at around 400 hertz, but they cannot hear the actual words. It is a bit like holding your head under water when someone is talking next to the bath.'
+                <br><button class="btn-translate" onclick="toggleTranslation('a')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-a">
+                    Người ta đã biết rằng các bào thai người trở thành những người lắng nghe chăm chú trong ba tháng cuối của thai kỳ. Giáo sư Amelia Finlayson thuộc Viện Khoa học Não bộ và Nhận thức Con người ở Leipzig giải thích: "Đặc biệt, giọng nói của người mẹ được cảm nhận từ rất sớm". "Bào thai người nhận thức được thông tin được lọc ở tần số khoảng 400 hertz, nhưng chúng không thể nghe thấy các từ ngữ thực tế. Nó hơi giống như việc bạn ngâm đầu dưới nước khi ai đó đang nói chuyện cạnh bồn tắm."
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p-b">
+                <strong>[B]</strong> Finlayson's research indicates that newborn babies probably cannot distinguish between the accents of Welsh and Northern Scottish people or between Low German and Upper Bavarian, but they can recognise major differences in the intonation patterns of their respective mother tongues. The Leipzig researchers showed that in an earlier experiment, by means of physiological studies of babies of three to four months of age. For that study, the babies had hoods with electrodes put on their heads, and had recordings of different intonation patterns played to them. The children's brainwaves reacted to the differences even when they were asleep.
+                <br><button class="btn-translate" onclick="toggleTranslation('b')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-b">
+                    Nghiên cứu của Finlayson chỉ ra rằng trẻ sơ sinh có lẽ không thể phân biệt được chất giọng giữa người xứ Wales và người Bắc Scotland hoặc giữa tiếng Đức vùng thấp và vùng Thượng Bavarian, nhưng chúng có thể nhận ra những khác biệt lớn trong mô hình ngữ điệu của ngôn ngữ mẹ đẻ tương ứng. Các nhà nghiên cứu ở Leipzig đã chứng minh điều đó trong một thí nghiệm trước đây, bằng phương pháp nghiên cứu sinh lý học ở trẻ từ ba đến bốn tháng tuổi. Trong nghiên cứu đó, những đứa trẻ được đội những chiếc mũ có gắn các điện cực lên đầu và được cho nghe các đoạn ghi âm có mô hình ngữ điệu khác nhau. Sóng não của những đứa trẻ phản ứng với những khác biệt ngay cả khi chúng đang ngủ.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p-c">
+                <strong>[C]</strong> At the same time, Doctor Katya Williams of the University of Wurzburg first suggested in her PhD thesis that babies' crying might be a stage in their linguistic development. Said Williams: 'It used to be thought that a baby's cry was just a signal of alarm to call its mother. This assumption was corrected when we noticed that the cries are not the same from week to week. What biological purpose would that have? If a fire siren sounded different every day, we would not even recognise it!'
+                <br><button class="btn-translate" onclick="toggleTranslation('c')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-c">
+                    Đồng thời, Tiến sĩ Katya Williams thuộc Đại học Wurzburg lần đầu tiên gợi ý trong luận án tiến sĩ của mình rằng tiếng khóc của trẻ sơ sinh có thể là một giai đoạn trong sự phát triển ngôn ngữ của chúng. Williams nói: "Người ta từng nghĩ rằng tiếng khóc của bầy trẻ chỉ là một tín hiệu báo động để gọi mẹ. Giả định này đã được đính chính khi chúng tôi nhận thấy rằng tiếng khóc không giống nhau từ tuần này sang tuần khác. Điều đó có mục đích sinh học gì? Nếu còi báo cháy kêu khác nhau mỗi ngày, chúng ta thậm chí sẽ không nhận ra nó!"
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p-d">
+                <strong>[D]</strong> The question thus presented itself as to whether babies' cries already showed the intonation patterns of their different mother tongues. To study this, the Leipzig brain researchers and the 'screaming researchers' of the University of Wurzburg worked in collaboration with their colleagues at the Laboratory of Cognitive Sciences and Linguistics, at the Ecole Normale Superieure in Paris, to devise a new experiment. German and French babies were selected for the comparison because the differences in the intonation shapes of these two mother tongues are particularly pronounced. For example, the German word Papa is Papa in French.
+                <br><button class="btn-translate" onclick="toggleTranslation('d')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-d">
+                    Do đó, câu hỏi đặt ra là liệu tiếng khóc của trẻ sơ sinh đã thể hiện các mô hình ngữ điệu của các ngôn ngữ mẹ đẻ khác nhau của chúng hay chưa. Để nghiên cứu điều này, các nhà nghiên cứu não bộ ở Leipzig và "các nhà nghiên cứu tiếng thét" của Đại học Wurzburg đã hợp tác với các đồng nghiệp của họ tại Phòng thí nghiệm Khoa học Nhận thức và Ngôn ngữ học, tại trường Ecole Normale Superieure ở Paris, để thiết kế một thí nghiệm mới. Các em bé Đức và Pháp đã được lựa chọn để so sánh vì sự khác biệt trong hình thái ngữ điệu của hai ngôn ngữ mẹ đẻ này đặc biệt rõ rệt. Ví dụ, từ Papa trong tiếng Đức là Papa trong tiếng Pháp.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p-e">
+                <strong>[E]</strong> These three research groups made a comparison of recordings of 60 healthy newborns aged between two and five days old: 30 infants born into French-speaking families and 30 born into German-speaking families. Whenever the babies were hungry or thirsty or simply wanted their mothers and announced the fact by crying, the researchers were at the ready with their microphones and recorded their complaints. More than 20 hours of recordings of babies' crying were then fed into a computer for the purpose of analysis.
+                <br><button class="btn-translate" onclick="toggleTranslation('e')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-e">
+                    Ba nhóm nghiên cứu này đã tiến hành so sánh các bản ghi âm của 60 trẻ sơ sinh khỏe mạnh từ hai đến năm ngày tuổi: 30 trẻ sinh ra trong các gia đình nói tiếng Pháp và 30 trẻ sinh ra trong các gia đình nói tiếng Đức. Bất cứ khi nào các em bé đói, khát hoặc chỉ đơn giản là muốn có mẹ và thông báo thực tế đó bằng cách khóc, các nhà nghiên cứu luôn sẵn sàng với micrô của họ và ghi lại những lời phàn nàn của chúng. Hơn 20 giờ ghi âm tiếng khóc của trẻ sau đó đã được đưa vào máy tính để phân tích.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p-f">
+                <strong>[F]</strong> The amazing result, published in the journal Modern Biology, is that just a few days after birth, babies use the acoustic input they perceive in the uterus to adapt their linguistic production to their target mother tongue. The melody of the German babies' screams usually began loudly and at a high pitch and then followed a downward curve, while the French babies more often screamed with a rising melody contour. Thus, they reproduce precisely the intonation patterns that are characteristic of their respective mother tongues. This proves, says the team of researchers, that babies' cries are attempts to communicate specifically with their mothers. 'Newborns are probably highly motivated to imitate their mother's behaviour in order to attract her and foster bonding and therefore physical nourishment,' they wrote. 'Because melody contour may be the only aspect of their mother's speech that newborns are able to imitate, this might explain why we found melody contour imitation at that early age.' This finding is interesting because it suggests that babies are producing sounds they have heard in the womb, meaning that this is learning rather than an innate behaviour.
+                <br><button class="btn-translate" onclick="toggleTranslation('f')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-f">
+                    Kết quả kinh ngạc, được công bố trên tạp chí Modern Biology, là chỉ vài ngày sau khi sinh, trẻ em đã sử dụng nguồn đầu vào âm thanh mà chúng cảm nhận được trong tử cung để điều chỉnh việc sản sinh ngôn ngữ phù hợp với ngôn ngữ mẹ đẻ mục tiêu của chúng. Giai điệu tiếng khóc của các em bé Đức thường bắt đầu to và ở cao độ lớn rồi sau đó đi xuống, trong khi các em bé Pháp thường khóc với đường nét giai điệu đi lên. Do đó, chúng tái tạo chính xác các mô hình ngữ điệu đặc trưng cho ngôn ngữ mẹ đẻ tương ứng của chúng. Nhóm nghiên cứu cho biết, điều này chứng minh rằng tiếng khóc của trẻ nhỏ là những nỗ lực nhằm giao tiếp cụ thể với mẹ của chúng. Họ viết: "Trẻ sơ sinh có lẽ có động lực rất cao để bắt chước hành vi của mẹ nhằm thu hút bà, thúc đẩy sự gắn kết và từ đó nhận được sự nuôi dưỡng về thể chất". "Bởi vì đường nét giai điệu có thể là khía cạnh duy nhất trong lời nói của người mẹ mà trẻ sơ sinh có thể bắt chước, điều này có thể giải thích tại sao chúng tôi tìm thấy sự bắt chước đường nét giai điệu ở độ tuổi sớm như vậy." Phát hiện này rất thú vị vì nó gợi ý rằng các em bé đang phát ra âm thanh mà chúng đã nghe thấy trong bụng mẹ, nghĩa là đây là việc học tập học hỏi chứ không phải là một hành vi bẩm sinh.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p-g">
+                <strong>[G]</strong> Furthermore, the findings are consistent with the hypothesis that linguistic development does not just begin from the age of nine to ten months, with the first babbling resembling language such as 'mam- mam-mam' or 'ba-ba-ba', but with the very first sounds that babies produce. 'We are born to learn language. And that starts right away,' says Dr Katya Williams. Dr Williams' colleague, Mr Walter Meade, discovered that this initial sensitivity to the melodic features of language assists infants to subsequently learn their mother tongue. 'The melodic patterns practised in crying are building blocks for eventual sound production, such as gurgling and babbling, right up to the first words and sentences,' says Meade.
+                <br><button class="btn-translate" onclick="toggleTranslation('g')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-g">
+                    Hơn nữa, các phát hiện này nhất quán với giả thuyết rằng sự phát triển ngôn ngữ không chỉ bắt đầu từ độ tuổi từ chín đến mười tháng, với những tiếng bập bẹ đầu tiên giống như ngôn ngữ như 'mam-mam-mam' hoặc 'ba-ba-ba', mà là bắt đầu từ những âm thanh đầu tiên mà trẻ phát ra. "Chúng ta sinh ra là để học ngôn ngữ. Và điều đó bắt đầu ngay lập tức", Tiến sĩ Katya Williams nói. Đồng nghiệp của Tiến sĩ Williams, ông Walter Meade, đã phát hiện ra rằng sự nhạy cảm ban đầu này đối với các đặc tính giai điệu của ngôn ngữ sẽ hỗ trợ các bé sau này học ngôn ngữ mẹ đẻ của mình tốt hơn. Meade nói: "Các mô hình giai điệu được luyện tập trong tiếng khóc là những viên gạch nền tảng cho việc tạo ra âm thanh cuối cùng, chẳng hạn như tiếng ọc ọc và tiếng bập bẹ, cho đến tận những từ và câu đầu tiên".
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p-h">
+                <strong>[H]</strong> The results also demonstrated once again how language distinguishes human infants from all other primates. According to Williams, among baby chimpanzees, the 'crying melody' is closely associated with the build-up and reduction of pressure in the lungs, and is not generated by a mental process. 'In comparison with the sounds of other primates, the cries of a newborn human baby display a fantastic repertoire of melodic and rhythmic variations,' she adds. 'Our babies are expert vocalists in comparison with all the other animals. Could that offer some small consolation for nerve-wracked parents?'
+                <br><button class="btn-translate" onclick="toggleTranslation('h')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-h">
+                    Kết quả cũng chứng minh một lần nữa cách ngôn ngữ phân biệt trẻ em loài người với tất cả các loài linh trưởng khác. Theo Williams, ở tinh tinh con, "giai điệu tiếng khóc" liên quan chặt chẽ đến sự tích tụ và giảm áp lực trong phổi, chứ không được tạo ra bởi một quá trình tư duy trí tuệ của não bộ. Cô nói thêm: "So với âm thanh của các loài linh trưởng khác, tiếng khóc của một em bé loài người mới sinh hiển thị một danh mục phong phú tuyệt vời gồm các biến thể nhịp điệu và giai điệu". "Các em bé của chúng ta là những ca sĩ chuyên gia nếu so sánh với tất cả các loài động vật khác. Điều đó có thể mang lại một chút an ủi nhỏ nhoi nào cho những bậc cha mẹ đang kiệt quệ tinh thần vì căng thẳng không?"
+                </div>
+            </div>
+
+            <!-- Complete Academic Glossary Table embedded underneath text -->
+            <div class="glossary-section">
+                <h3 style="color: var(--dark-purple);">📚 BẢNG TỪ VỰNG HỌC THUẬT NÂNG CAO (GLOSSARY)</h3>
+                <p style="font-size: 13px; color: #7F8C8D; margin-top: 4px;">Trích xuất các từ vựng học thuật B2-C2 cốt lõi làm căn cứ đối chiếu bẫy từ đồng nghĩa (Synonyms) trong đề.</p>
+                <table class="glossary-table">
+                    <thead>
+                        <tr>
+                            <th>Từ vựng</th>
+                            <th>Từ loại</th>
+                            <th>Nghĩa tiếng Việt & Ghi chú từ đồng nghĩa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Sleep-deprived</td><td>adj</td><td>Thiếu ngủ, kiệt quệ do mất ngủ triền miên</td></tr>
+                        <tr><td>Similarity / Similarities</td><td>n</td><td>Điểm tương đồng, giống nhau (= shares similarities)</td></tr>
+                        <tr><td>Presumably</td><td>adv</td><td>Có lẽ, có thể đoán chừng là, giả định là</td></tr>
+                        <tr><td>Intonation</td><td>n</td><td>Ngữ điệu, tông giọng trầm bổng của lời nói</td></tr>
+                        <tr><td>Perceive / Perceived</td><td>v</td><td>Cảm nhận, nhận thức thông qua thính giác</td></tr>
+                        <tr><td>Uterus</td><td>n</td><td>Tử cung người mẹ (= womb)</td></tr>
+                        <tr><td>Reproduce / Reproduced</td><td>v</td><td>Tái tạo lại, mô phỏng sinh sản lại y hệt</td></tr>
+                        <tr><td>Foetus / Foetuses</td><td>n</td><td>Bào thai, thai nhi trong bụng mẹ (= unborn babies)</td></tr>
+                        <tr><td>Attentive</td><td>adj</td><td>Chăm chú, tập trung cao độ lắng nghe (= focused)</td></tr>
+                        <tr><td>Trimester</td><td>n</td><td>Giai đoạn 3 tháng của thai kỳ (tam cá nguyệt)</td></tr>
+                        <tr><td>Pregnancy</td><td>n</td><td>Sự mang thai, thai nghén của người mẹ</td></tr>
+                        <tr><td>Filtered</td><td>adj/v</td><td>Được sàng lọc, lọc âm thanh vật lý</td></tr>
+                        <tr><td>Distinguish</td><td>v</td><td>Phân biệt sự khác nhau giữa các yếu tố (= recognise differences)</td></tr>
+                        <tr><td>Accent / Accents</td><td>n</td><td>Giọng điệu địa phương, chất giọng vùng miền</td></tr>
+                        <tr><td>Respective</td><td>adj</td><td>Tương ứng với từng đối tượng cụ thể được nêu</td></tr>
+                        <tr><td>Experiment</td><td>n</td><td>Cuộc thí nghiệm, nghiên cứu kiểm chứng thực tế</td></tr>
+                        <tr><td>Physiological</td><td>adj</td><td>Thuộc về sinh lý học cơ thể sinh vật</td></tr>
+                        <tr><td>Electrode / Electrodes</td><td>n</td><td>Điện cực thu phát tín hiệu sóng sinh học</td></tr>
+                        <tr><td>Brainwave / Brainwaves</td><td>n</td><td>Sóng não, hoạt động điện sinh học của não bộ</td></tr>
+                        <tr><td>Linguistic</td><td>adj</td><td>Thuộc về ngôn ngữ học, phát triển lời nói</td></tr>
+                        <tr><td>Thesis</td><td>n</td><td>Luận án, luận văn tốt nghiệp học thuật chuyên sâu</td></tr>
+                        <tr><td>Assumption</td><td>n</td><td>Giả định, giả thuyết chưa qua kiểm chứng (= thought / belief)</td></tr>
+                        <tr><td>Corrected</td><td>v/adj</td><td>Được sửa đổi lại cho đúng, đính chính lại thông tin</td></tr>
+                        <tr><td>Biological purpose</td><td>n</td><td>Mục đích sinh học, chức năng tự nhiên tồn tại</td></tr>
+                        <tr><td>Siren</td><td>n</td><td>Còi báo động, còi hú cảnh báo khẩn cấp</td></tr>
+                        <tr><td>Collaboration</td><td>n</td><td>Sự cộng tác, hợp tác liên ngành làm việc chung (= in collaboration with)</td></tr>
+                        <tr><td>Colleague / Colleagues</td><td>n</td><td>Đồng nghiệp cùng chung cơ quan hoặc dự án nghiên cứu</td></tr>
+                        <tr><td>Devise</td><td>v</td><td>Thiết kế, nghĩ ra, phát minh thiết lập kế hoạch</td></tr>
+                        <tr><td>Pronounced</td><td>adj</td><td>Rõ rệt, nổi bật, dễ dàng nhận thấy được</td></tr>
+                        <tr><td>Infant / Infants</td><td>n</td><td>Trẻ sơ sinh nhỏ tuổi (= newborn babies)</td></tr>
+                        <tr><td>Acoustic input</td><td>n</td><td>Dữ liệu đầu vào bằng âm thanh, tín hiệu thính giác</td></tr>
+                        <tr><td>Melody contour</td><td>n</td><td>Đường nét giai điệu, sơ đồ lên xuống của giọng nói</td></tr>
+                        <tr><td>Characteristic</td><td>adj/n</td><td>Đặc trưng, đặc tính tiêu biểu rõ nét của thực thể</td></tr>
+                        <tr><td>Foster</td><td>v</td><td>Thúc đẩy, nuôi dưỡng mối quan hệ phát triển</td></tr>
+                        <tr><td>Bonding</td><td>n</td><td>Sự gắn kết tình cảm mật thiết thiêng liêng</td></tr>
+                        <tr><td>Nourishment</td><td>n</td><td>Sự nuôi dưỡng thể chất, chất dinh dưỡng cung cấp (= food)</td></tr>
+                        <tr><td>Imitate / Imitation</td><td>v/n</td><td>Bắt chước, nhại lại điệu điệu bộ (= copy)</td></tr>
+                        <tr><td>Innate behavior</td><td>n</td><td>Hành vi bẩm sinh, tự nhiên sẵn có không cần học</td></tr>
+                        <tr><td>Consistent with</td><td>adj</td><td>Nhất quán với, phù hợp và tương đồng khớp với</td></tr>
+                        <tr><td>Hypothesis</td><td>n</td><td>Giả thuyết khoa học đặt ra cần chứng minh</td></tr>
+                        <tr><td>Babbling</td><td>n</td><td>Tiếng bập bẹ tập phát âm đầu đời của trẻ em</td></tr>
+                        <tr><td>Sensitivity</td><td>n</td><td>Độ nhạy bén, khả năng cảm nhận nhanh chóng</td></tr>
+                        <tr><td>Building blocks</td><td>n</td><td>Những viên gạch nền tảng, cơ sở cốt lõi hình thành</td></tr>
+                        <tr><td>Primate / Primates</td><td>n</td><td>Loài linh trưởng (khỉ, tinh tinh, con người)</td></tr>
+                        <tr><td>Mental process</td><td>n</td><td>Quá trình tư duy của trí tuệ tâm trí (= brain)</td></tr>
+                        <tr><td>Repertoire</td><td>n</td><td>Danh mục, vốn tiết mục, kho biến thể phong phú</td></tr>
+                        <tr><td>Vocalist / Vocalists</td><td>n</td><td>Ca sĩ, chuyên gia phát âm điều khiển giọng ca</td></tr>
+                        <tr><td>Consolation</td><td>n</td><td>Sự an ủi, niềm xoa dịu nỗi buồn hay vất vả</td></tr>
+                        <tr><td>Nerve-wracked</td><td>adj</td><td>Bị căng thẳng tột độ, mệt mỏi cân não thần kinh</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Right Side Sheet: Interactive Exercises Interface -->
+        <div class="panel panel-right">
+            
+            <!-- EXERCISE BLOCK 1 -->
+            <div class="section-title">📝 DẠNG 1: MATCHING INFORMATION (Questions 14–19)</div>
+            <p style="font-size: 13px; color: #57606F; margin-bottom: 15px; font-weight: bold;">Chọn chữ cái đoạn văn tương ứng (A-H) chứa thông tin của câu hỏi trong cuộn dưới:</p>
+
+            <!-- Question 14 -->
+            <div class="question-card" id="card-q14">
+                <div class="question-text">14. A description of the methodology of an experiment carried out by several research institutes.
+                    <select id="q14" class="roll-select" onchange="checkDropdown('q14', 'E', 'p-e')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">Paragraph A</option>
+                        <option value="B">Paragraph B</option>
+                        <option value="C">Paragraph C</option>
+                        <option value="D">Paragraph D</option>
+                        <option value="E">Paragraph E</option>
+                        <option value="F">Paragraph F</option>
+                        <option value="G">Paragraph G</option>
+                        <option value="H">Paragraph H</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q14">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">E</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"These three research groups made a comparison of recordings of 60 healthy newborns... the researchers were at the ready with their microphones and recorded their complaints. More than 20 hours of recordings... fed into a computer..."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Ba nhóm nghiên cứu này đã tiến hành so sánh dữ liệu ghi âm của 60 trẻ sơ sinh... thu âm bằng micrô rồi nạp hơn 20 giờ dữ liệu vào máy tính để phân tích. Đây chính là phần mô tả quy trình thực hiện (methodology).</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> three research groups = several research institutes | description of methodology = recordings, microphones, fed into computer <button class="btn-locate" onclick="locatePassage('p-e')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 15 -->
+            <div class="question-card" id="card-q15">
+                <div class="question-text">15. The rationale for choosing the participants of an experiment.
+                    <select id="q15" class="roll-select" onchange="checkDropdown('q15', 'D', 'p-d')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">Paragraph A</option>
+                        <option value="B">Paragraph B</option>
+                        <option value="C">Paragraph C</option>
+                        <option value="D">Paragraph D</option>
+                        <option value="E">Paragraph E</option>
+                        <option value="F">Paragraph F</option>
+                        <option value="G">Paragraph G</option>
+                        <option value="H">Paragraph H</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q15">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">D</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"German and French babies were selected for the comparison because the differences in the intonation shapes of these two mother tongues are particularly pronounced."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Trẻ sơ sinh người Đức và Pháp được lựa chọn cho việc so sánh bởi vì sự khác biệt trong cấu trúc hình thái ngữ điệu của hai ngôn ngữ mẹ đẻ này đặc biệt rõ rệt rõ ràng. Từ "because" mở đầu chính là lý do, căn cứ cốt lõi (rationale).</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> rationale = because | choosing participants = selected for the comparison <button class="btn-locate" onclick="locatePassage('p-d')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 16 -->
+            <div class="question-card" id="card-q16">
+                <div class="question-text">16. A suggestion that babies are driven to copy their mothers to gain food.
+                    <select id="q16" class="roll-select" onchange="checkDropdown('q16', 'F', 'p-f')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">Paragraph A</option>
+                        <option value="B">Paragraph B</option>
+                        <option value="C">Paragraph C</option>
+                        <option value="D">Paragraph D</option>
+                        <option value="E">Paragraph E</option>
+                        <option value="F">Paragraph F</option>
+                        <option value="G">Paragraph G</option>
+                        <option value="H">Paragraph H</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q16">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">F</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"'Newborns are probably highly motivated to imitate their mother's behaviour in order to attract her and foster bonding and therefore physical nourishment,' they wrote."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Trẻ sơ sinh có động lực rất cao để bắt chước hành vi của mẹ nhằm thu hút bà, gia tăng gắn kết bầy đàn và từ đó có được sự nuôi dưỡng thể chất (physical nourishment chính là đồ ăn thức uống, sữa, thức ăn).</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> driven to copy = highly motivated to imitate | gain food = physical nourishment <button class="btn-locate" onclick="locatePassage('p-f')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 17 -->
+            <div class="question-card" id="card-q17">
+                <div class="question-text">17. An account of the methodology of a past experiment carried out by the Leipzig researchers.
+                    <select id="q17" class="roll-select" onchange="checkDropdown('q17', 'B', 'p-b')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">Paragraph A</option>
+                        <option value="B">Paragraph B</option>
+                        <option value="C">Paragraph C</option>
+                        <option value="D">Paragraph D</option>
+                        <option value="E">Paragraph E</option>
+                        <option value="F">Paragraph F</option>
+                        <option value="G">Paragraph G</option>
+                        <option value="H">Paragraph H</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q17">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">B</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"The Leipzig researchers showed that in an earlier experiment... For that study, the babies had hoods with electrodes put on their heads, and had recordings of different intonation patterns played to them."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Các nhà nghiên cứu Leipzig chỉ ra điều đó trong một thí nghiệm trước đây (earlier experiment = past experiment)... họ trùm mũ gắn các điện cực lên đầu em bé và phát các đoạn ghi âm ngữ điệu. Đây là sự tường thuật quy trình thí nghiệm quá khứ.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> past experiment = earlier experiment | account of methodology = hoods with electrodes, recordings played <button class="btn-locate" onclick="locatePassage('p-b')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 18 -->
+            <div class="question-card" id="card-q18">
+                <div class="question-text">18. An illustration of the limitation of babies' ability to hear inside the womb.
+                    <select id="q18" class="roll-select" onchange="checkDropdown('q18', 'A', 'p-a')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">Paragraph A</option>
+                        <option value="B">Paragraph B</option>
+                        <option value="C">Paragraph C</option>
+                        <option value="D">Paragraph D</option>
+                        <option value="E">Paragraph E</option>
+                        <option value="F">Paragraph F</option>
+                        <option value="G">Paragraph G</option>
+                        <option value="H">Paragraph H</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q18">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">A</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"...but they cannot hear the actual words. It is a bit like holding your head under water when someone is talking next to the bath."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> ...nhưng các bào thai không thể nghe thấy từ ngữ chính xác thực tế. Điều này giống như ngụp đầu xuống nước khi ai đó nói chuyện cạnh bồn tắm. Ví dụ ẩn dụ này minh họa cho sự giới hạn (limitation) khả năng nghe trong tử cung bụng mẹ.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> inside the womb = human foetuses / pregnancy | limitation of ability = cannot hear the actual words / filtered <button class="btn-locate" onclick="locatePassage('p-a')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 19 -->
+            <div class="question-card" id="card-q19">
+                <div class="question-text">19. An assertion that babies of different nationalities cry with different intonation.
+                    <select id="q19" class="roll-select" onchange="checkDropdown('q19', 'F', 'p-f')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">Paragraph A</option>
+                        <option value="B">Paragraph B</option>
+                        <option value="C">Paragraph C</option>
+                        <option value="D">Paragraph D</option>
+                        <option value="E">Paragraph E</option>
+                        <option value="F">Paragraph F</option>
+                        <option value="G">Paragraph G</option>
+                        <option value="H">Paragraph H</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q19">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">F</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"The melody of the German babies' screams usually began loudly and at a high pitch and then followed a downward curve, while the French babies more often screamed with a rising melody contour."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Giai điệu khóc của em bé quốc tịch Đức thường đi xuống, trong khi các em bé quốc tịch Pháp lại có đường nét giai điệu đi lên tương ứng ngữ điệu tiếng mẹ đẻ của quốc gia đó. Đây là một sự khẳng định (assertion) khoa học chắc chắn.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> different nationalities = German and French babies | different intonation = downward curve vs rising melody contour <button class="btn-locate" onclick="locatePassage('p-f')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+
+            <!-- EXERCISE BLOCK 2 -->
+            <div class="section-title">📊 DẠNG 2: RESEARCHERS MATCHING (Questions 20–23)</div>
+            <p style="font-size: 13px; color: #57606F; margin-bottom: 15px; font-weight: bold;">Ghép các nhận định dưới đây với tên của nhà nghiên cứu tương ứng (A, B hoặc C):</p>
+
+            <!-- Question 20 -->
+            <div class="question-card" id="card-q20">
+                <div class="question-text">20. Important everyday sounds must remain consistent in order to be understood.
+                    <select id="q20" class="roll-select" onchange="checkDropdown('q20', 'B', 'p-c')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">A. Professor Amelia Finlayson</option>
+                        <option value="B">B. Doctor Katya Williams</option>
+                        <option value="C">C. Mr Walter Meade</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q20">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">B (Doctor Katya Williams)</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"Said Williams: '...If a fire siren sounded different every day, we would not even recognise it!'"</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Tiến sĩ Williams phát biểu so sánh: Nếu một chiếc còi hú báo động cháy phát âm thanh khác biệt biến đổi liên tục mỗi ngày, chúng ta thậm chí không thể nhận diện nhận biết nổi nó.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> everyday sounds = fire siren | remain consistent &ne; sounded different every day | understood = recognise <button class="btn-locate" onclick="locatePassage('p-c')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 21 -->
+            <div class="question-card" id="card-q21">
+                <div class="question-text">21. The different tones used in crying help babies to learn language later on.
+                    <select id="q21" class="roll-select" onchange="checkDropdown('q21', 'C', 'p-g')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">A. Professor Amelia Finlayson</option>
+                        <option value="B">B. Doctor Katya Williams</option>
+                        <option value="C">C. Mr Walter Meade</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q21">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">C (Mr Walter Meade)</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"Mr Walter Meade, discovered that this initial sensitivity to the melodic features of language assists infants to subsequently learn their mother tongue. 'The melodic patterns practised in crying are building blocks...'"</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Ông Walter Meade phát hiện ra rằng sự nhạy bén ban đầu đối với các đặc tính giai điệu hỗ trợ đắc lực cho trẻ nhỏ học tiếng mẹ đẻ sau này (subsequently learn = learn later on). Giai điệu lúc khóc là viên gạch nền tảng.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> different tones used in crying = melodic patterns practised in crying | help = assists / building blocks | learn language later on = subsequently learn their mother tongue <button class="btn-locate" onclick="locatePassage('p-g')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 22 -->
+            <div class="question-card" id="card-q22">
+                <div class="question-text">22. The tune of young primates’ cries is created by their breathing, not their brain.
+                    <select id="q22" class="roll-select" onchange="checkDropdown('q22', 'B', 'p-h')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">A. Professor Amelia Finlayson</option>
+                        <option value="B">B. Doctor Katya Williams</option>
+                        <option value="C">C. Mr Walter Meade</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q22">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">B (Doctor Katya Williams)</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"According to Williams, among baby chimpanzees, the 'crying melody' is closely associated with the build-up and reduction of pressure in the lungs, and is not generated by a mental process."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Theo Williams, ở loài tinh tinh con (young primates = baby chimpanzees), giai điệu tiếng khóc liên hệ trực tiếp với áp suất hơi thở trong phổi (lungs = breathing) chứ hoàn toàn không do quá trình tư duy trí tuệ quyết định (not generated by a mental process = not their brain).</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> young primates = baby chimpanzees | breathing = pressure in lungs | not brain = not generated by a mental process <button class="btn-locate" onclick="locatePassage('p-h')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 23 -->
+            <div class="question-card" id="card-q23">
+                <div class="question-text">23. Unborn babies in the womb are focused on the voice of one specific person.
+                    <select id="q23" class="roll-select" onchange="checkDropdown('q23', 'A', 'p-a')">
+                        <option value="">-- Chọn --</option>
+                        <option value="A">A. Professor Amelia Finlayson</option>
+                        <option value="B">B. Doctor Katya Williams</option>
+                        <option value="C">C. Mr Walter Meade</option>
+                    </select>
+                </div>
+                <div class="explanation-box" id="exp-q23">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">A (Professor Amelia Finlayson)</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"'The mother's voice in particular is sensed early on,' explains Professor Amelia Finlayson..."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Giáo sư Amelia Finlayson giải thích cụ thể rằng giọng nói của người mẹ (một đối tượng cụ thể duy nhất) được thai nhi cảm nhận chú ý từ rất sớm khi còn trong bụng mẹ thai nghén.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> unborn babies in the womb = human foetuses | focused = attentive listeners / sensed early on | voice of one specific person = mother's voice in particular <button class="btn-locate" onclick="locatePassage('p-a')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+
+            <!-- EXERCISE BLOCK 3 -->
+            <div class="section-title">🏆 DẠNG 3: SENTENCE COMPLETION (Questions 24–26)</div>
+            <p style="font-size: 13px; color: #57606F; margin-bottom: 15px; font-weight: bold;">Điền MỘT TỪ DUY NHẤT lấy trực tiếp trong văn bản vào ô chữ nhật và nhấn Check:</p>
+
+            <!-- Question 24 -->
+            <div class="question-card" id="card-q24">
+                <div class="question-text">24. Professor Amelia Finlayson doubts unborn babies can recognise different <input type="text" id="q24" class="input-blank" placeholder="Điền từ...">.</div>
+                <button class="btn-action" onclick="checkFillBlank('q24', 'words', 'p-a')">Check Đáp Án</button>
+                <div class="explanation-box" id="exp-q24">
+                    <div class="exp-segment"><span class="exp-title">Đáp án:</span> <span class="exp-correct">words</span></div>
+                    <div class="exp-quote">"...but they cannot hear the actual words. It is a bit like holding your head under water..."</div>
+                    <div class="exp-segment"><strong>Giải thích chi tiết:</strong> Bài đọc chỉ ra rằng thai nhi cảm nhận thông tin được sàng lọc thô, nhưng họ nghi ngờ đứa trẻ chưa thể nghe hiểu rõ các từ ngữ thực tế (words). Do đó "words" là đáp án duy nhất thỏa mãn. <button class="btn-locate" onclick="locatePassage('p-a')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 25 -->
+            <div class="question-card" id="card-q24">
+                <div class="question-text">25. In the first Leipzig experiment, the <input type="text" id="q25" class="input-blank" placeholder="Điền từ cơ thể..."> of babies changed upon hearing different intonation patterns.</div>
+                <button class="btn-action" onclick="checkFillBlank('q25', 'brainwaves', 'p-b')">Check Đáp Án</button>
+                <div class="explanation-box" id="exp-q25">
+                    <div class="exp-segment"><span class="exp-title">Đáp án:</span> <span class="exp-correct">brainwaves</span></div>
+                    <div class="exp-quote">"The children's brainwaves reacted to the differences even when they were asleep."</div>
+                    <div class="exp-segment"><strong>Giải thích chi tiết:</strong> Trong cuộc thí nghiệm đầu tiên của các nhà khoa học Leipzig, sóng não bộ (brainwaves) của các em bé phản ứng biến đổi khi nghe thấy các đoạn thu âm giai điệu bổng trầm khác nhau kể cả khi ngủ. <button class="btn-locate" onclick="locatePassage('p-b')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Question 26 -->
+            <div class="question-card" id="card-q26">
+                <div class="question-text">26. Early scientists believed that babies cried for no other reason than as a <input type="text" id="q26" class="input-blank" placeholder="Điền từ..."> that they wanted their parents.</div>
+                <button class="btn-action" onclick="checkFillBlank('q26', 'signal', 'p-c')">Check Đáp Án</button>
+                <div class="explanation-box" id="exp-q26">
+                    <div class="exp-segment"><span class="exp-title">Đáp án:</span> <span class="exp-correct">signal</span></div>
+                    <div class="exp-quote">"It used to be thought that a baby's cry was just a signal of alarm to call its mother."</div>
+                    <div class="exp-segment"><strong>Giải thích chi tiết:</strong> Các giả định nhà khoa học trước đây (early scientists = used to be thought) tin rằng tiếng khóc đơn thuần chỉ là một tín hiệu (signal) báo động khẩn cấp gọi mẹ/cha chăm sóc bồng bế. <button class="btn-locate" onclick="locatePassage('p-c')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Sticky Bottom Fixed Bar Submissions -->
+    <div class="footer-submit">
+        <button class="btn-submit-all" onclick="submitExam()">NỘP BÀI LÀM ĐỂ CHẤM ĐIỂM KẾT QUẢ 🏆</button>
+    </div>
+
+    <!-- Gamified Report Modal Summary Overlay popup -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-card">
+            <h2 style="color: var(--primary-pink); font-size: 26px;">🎉 BẢNG VÀNG THÀNH TÍCH 🎉</h2>
+            <div class="modal-score" id="score-text">0 / 13</div>
+            <div class="modal-comment" id="comment-text">Chúc mừng con đã hoàn thành xuất sắc bài thi!</div>
+            <button class="btn-close-modal" onclick="closeModal()">ĐÓNG VÀ XEM LẠI LỖI SAI</button>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API Synthesizer engine (Pure JavaScript Audio Signals)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16); // G5
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
+            }
+        }
+
+        // CountDown Timer execution flows
+        let timeLeft = 25 * 60; 
+        let timerId = null;
+        let timerRunning = false;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timer-display').innerText = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            if (!timerRunning) {
+                timerRunning = true;
+                btn.innerText = "TẠM DỪNG";
+                btn.style.background = "#FF4757";
+                btn.style.boxShadow = "0 4px 0 #C23616";
+                timerId = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerId);
+                        alert("Đã hết giờ làm bài. Bạn vẫn có thể tiếp tục làm, nhưng nhớ là trong phòng thi thật, bạn chỉ nên làm một bài như thế này trong 20-25 phút thôi nha.");
+                        btn.innerText = "BẮT ĐẦU";
+                        timerRunning = false;
+                    }
+                }, 1000);
+            } else {
+                timerRunning = false;
+                btn.innerText = "TIẾP TỤC";
+                btn.style.background = "var(--yellow-sunny)";
+                btn.style.boxShadow = "0 4px 0 #D6A232";
+                clearInterval(timerId);
+            }
+        }
+
+        // Paragraph inline translation sheet togglers
+        function toggleTranslation(id) {
+            const node = document.getElementById('trans-' + id);
+            node.style.display = (node.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // Real-time progress bar calculation tracking engine
+        const totalQuestions = 13;
+        const answersState = {};
+
+        function recalculateProgressBar() {
+            let answeredCount = Object.keys(answersState).length;
+            let ratioPercent = (answeredCount / totalQuestions) * 100;
+            document.getElementById('completion-progress').style.width = ratioPercent + '%';
+        }
+
+        // Validate Fill In Blanks Text box boxes inputs
+        function checkFillBlank(inputFieldId, correctAnswer, paragraphId) {
+            const el = document.getElementById(inputFieldId);
+            const card = el.closest('.question-card');
+            const exp = document.getElementById('exp-' + inputFieldId);
+            const txt = el.value.trim().toLowerCase();
+
+            if (txt === correctAnswer.toLowerCase()) {
+                card.className = "question-card card-correct";
+                playSound('correct');
+                answersState[inputFieldId] = true;
+            } else {
+                card.className = "question-card card-wrong";
+                playSound('wrong');
+                el.value = correctAnswer; // Auto replace values on failure state
+                answersState[inputFieldId] = false;
+            }
+            exp.style.display = "block";
+            recalculateProgressBar();
+        }
+
+        // Validate Dropdown Selection roll menu lists
+        function checkDropdown(selectId, correctAnswer, paragraphId) {
+            const el = document.getElementById(selectId);
+            const card = document.getElementById('card-' + selectId);
+            const exp = document.getElementById('exp-' + selectId);
+            const picked = el.value;
+
+            if (picked === "") return;
+
+            if (picked === correctAnswer) {
+                card.className = "question-card card-correct";
+                playSound('correct');
+                answersState[selectId] = true;
+            } else {
+                card.className = "question-card card-wrong";
+                playSound('wrong');
+                el.value = correctAnswer; // Automatic sheet option override
+                answersState[selectId] = false;
+            }
+            exp.style.display = "block";
+            recalculateProgressBar();
+        }
+
+        // Core dynamic viewport locator highlighter function
+        function locatePassage(paragraphId) {
+            document.querySelectorAll('.paragraph-block').forEach(p => {
+                p.classList.remove('highlighted-location');
+            });
+
+            const targetPara = document.getElementById(paragraphId);
+            if (targetPara) {
+                targetPara.classList.add('highlighted-location');
+                targetPara.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Full submission scorecard evaluator
+        function submitExam() {
+            let score = 0;
+            for (let i = 14; i <= 19; i++) {
+                if (answersState['q' + i] === true) score++;
+            }
+            for (let i = 20; i <= 23; i++) {
+                if (answersState['q' + i] === true) score++;
+            }
+            if (answersState['q24'] === true) score++;
+            if (answersState['q25'] === true) score++;
+            if (answersState['q26'] === true) score++;
+
+            document.getElementById('score-text').innerText = `${score} / 13`;
+            
+            let comment = "";
+            if (score === 13) {
+                comment = "👑 SIÊU CẤP THIÊN TÀI NGÔN NGỮ! Con đã làm đúng tuyệt đối 13/13 câu hỏi, Ms Hằng khen ngợi con nhiệt liệt!";
+            } else if (score >= 10) {
+                comment = "🌟 TUYỆT VỜI LẮM CON ƠI! Điểm số Reading của con cực kỳ xuất sắc. Hãy đọc kỹ các phần bẫy từ đồng nghĩa con làm sai nhé.";
+            } else if (score >= 6) {
+                comment = "👍 KHÁ TỐT NÈ! Con đã hiểu cách quét dữ liệu theo tên nhà nghiên cứu. Ôn tập thêm bảng từ vựng để bứt phá nha.";
+            } else {
+                comment = "💪 CỐ LÊN CON NHÉ! Bài đọc về chủ đề thính giác nhi khoa có khá nhiều thuật ngữ học thuật khó. Con hãy xem kỹ phần dịch nghĩa song ngữ để tích lũy thêm từ nhé.";
+            }
+
+            document.getElementById('comment-text').innerText = comment;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
